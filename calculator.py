@@ -39,10 +39,11 @@ with col2:
 # Format: 'Name': [Min_Throw, Max_Throw]
 # If Min and Max are same, it's a fixed lens.
 projectors = {
-    "BenQ LK936ST (4K Laser)": [0.81, 0.89],
-    "Optoma GT1090HDR (Short Throw)": [0.50, 0.50],
+    "BenQ TK700STi (4K Smart)": [0.90, 1.08],  # Added this one!
+    "BenQ LK936ST (4K Laser Pro)": [0.81, 0.89],
+    "Optoma GT1090HDR (Short Throw Laser)": [0.50, 0.50],
     "BenQ TH671ST (Budget 1080p)": [0.69, 0.83],
-    "ViewSonic PX701-4K (Standard Throw)": [1.13, 1.47] 
+    "ViewSonic PX701-4K (Standard Throw - CAUTION)": [1.13, 1.47] 
 }
 
 # --- CALCULATION LOGIC ---
@@ -74,16 +75,21 @@ for name, ratios in projectors.items():
             st.success(f"↔️ **Mount Range:** {format_dist(min_dist)} — {format_dist(max_dist)}")
             st.caption(f"You have about {int((max_dist - min_dist)*12)} inches of wiggle room.")
         
-        # SAFETY WARNING (The "Danger Zone")
-        # If the projector is between 6ft and 8ft, warn about hitting it.
+        # SAFETY WARNINGS
         avg_dist = (min_dist + max_dist) / 2
-        if 6.0 < avg_dist < 8.5:
-            st.warning("⚠️ **WARNING:** This mount distance is directly overhead for many golfers. Ensure you have high ceilings (9ft+) or a shallow swing path.")
         
+        # Danger Zone (Directly overhead)
+        if 6.0 < avg_dist < 8.5:
+            st.warning("⚠️ **WARNING:** This mount distance is likely directly overhead. Ensure you have high ceilings (9ft+) or a shallow swing path.")
+        
+        # Shadow Zone (Too far back)
+        if min_dist > 10.0:
+             st.error("🛑 **SHADOW RISK:** This projector mounts 10+ feet back. If you stand 9 feet from the screen, your body will block the light.")
+
         st.divider()
 
 # --- FOOTER / CTA ---
 st.markdown("""
-*Calculations are estimates based on manufacturer specs. always test before drilling.*
+*Calculations are estimates based on manufacturer throw ratios. Always test before drilling.*
 """)
 st.info("Ready to build? [Get the full DIY Parts List at SimGolfLab.com](https://simgolflab.com)")
